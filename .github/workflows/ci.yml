@@ -12,6 +12,7 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     strategy:
+      fail-fast: false
       matrix:
         toolchain: ["1.85", stable]
     steps:
@@ -20,5 +21,8 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --all-targets --all-features -- -D warnings
         if: matrix.toolchain == 'stable'
+      # The test helpers need a newer Rust than the crate itself.
       - run: cargo test --all-features
+        if: matrix.toolchain == 'stable'
+      - run: cargo check --all-features --locked
       - run: cargo check --no-default-features
