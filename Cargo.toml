@@ -1,0 +1,42 @@
+[package]
+name = "odds-api-io"
+version = "0.1.0"
+edition = "2021"
+resolver = "3"
+rust-version = "1.85"
+description = "Rust client for the Odds-API.io sports odds API"
+license = "MIT"
+homepage = "https://odds-api.io"
+documentation = "https://docs.odds-api.io"
+repository = "https://github.com/odds-api-io/odds-api-rust"
+readme = "README.md"
+keywords = ["odds", "sports", "odds-api", "sports-data", "websocket"]
+categories = ["api-bindings", "web-programming::http-client", "web-programming::websocket"]
+include = ["/src", "/examples", "/README.md", "/LICENSE"]
+
+[features]
+default = ["ws"]
+# WebSocket feed (module `ws`).
+ws = ["dep:yawc"]
+
+[dependencies]
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "gzip", "http2", "system-proxy"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["time"] }
+yawc = { version = "0.6", optional = true }
+
+[dev-dependencies]
+futures-util = { version = "0.3", features = ["sink"] }
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "io-util"] }
+tokio-tungstenite = "0.30"
+wiremock = "0.6"
+
+[[example]]
+name = "websocket"
+required-features = ["ws"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
